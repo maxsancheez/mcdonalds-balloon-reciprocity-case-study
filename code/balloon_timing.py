@@ -22,7 +22,7 @@ KIDS_PER_FAMILY = 1.5   # balloons handed out per family (illustrative)
 FAMILIES_PER_DAY = 120  # family visits per store per day (illustrative)
 FOOD_MARGIN = 0.30      # contribution margin on extra food (illustrative)
 
-# Lift scenarios: reported number, a replicated peer-reviewed number, and a skeptic's guess.
+# Lift scenarios: reported number, a single peer-reviewed field result, and a skeptic's guess.
 SCENARIOS = {
     "Cialdini/Martin & Mankin (reported, +25%)": 0.25,
     "Friedman & Rahman 2011 (yogurt gift vs greeting only, +24%)": 10.41 / 8.39 - 1,
@@ -79,7 +79,8 @@ def timing_curve():
 
 
 # ---------- 3. Noise check ----------
-# "Half the locations" got the balloon first. If only a handful of stores
+# "Half the locations" got the balloon first (Influence at Work's deck says 8 vs 8
+# restaurants for the series of tests). If only a handful of stores
 # are in each arm, store-to-store differences alone can look like a big effect.
 
 STORE_CV = 0.15        # store-to-store spread in avg check (illustrative)
@@ -105,7 +106,7 @@ def noise_check():
     rng = random.Random(42)
     print("3) How often does a store-level test show a gap of 25%+ ?")
     print(f"   {'stores/arm':>10} | {'true lift 0%':>12} | {'true lift 5%':>12} | {'true lift 25%':>13}")
-    for k in (1, 2, 4, 10, 30):
+    for k in (1, 2, 4, 8, 10, 30):
         row = []
         for lift in (0.0, 0.05, 0.25):
             hits = sum(simulate_gap(k, lift, rng) >= 0.25 for _ in range(TRIALS))
